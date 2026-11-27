@@ -122,3 +122,9 @@ downloaded there. Run `scripts/face_check.py` and the full pipeline on your mach
 - Look-alikes can score near `accept_thr`; the margin rule keeps ambiguous matches `PENDING`.
 - A camera that drifts is fine (no absolute-position cues are used), but very small or distant faces (< ~40 px) are rejected.
 - Ground-truth evaluation assumes one person per GT frame.
+
+
+<img width="1366" height="768" alt="Screenshot (14)" src="https://github.com/user-attachments/assets/d77c14a7-874b-4d60-a2a5-d560b33c5436" />
+<img width="1366" height="768" alt="Screenshot (15)" src="https://github.com/user-attachments/assets/6ef2bc0b-0949-4d56-95c9-76cc6babbef7" />
+<img width="1366" height="768" alt="Screenshot (16)" src="https://github.com/user-attachments/assets/1919da3b-6d47-4b74-b7b4-a77b425d3f55" />
+<img width="1366" height="768" alt="Screenshot (17)" src="https://github.com/user-attachments/assets/d258e85e-ecf7-479b-af04-eaf6290bd955" />
