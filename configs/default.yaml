@@ -1,0 +1,31 @@
+# All thresholds live here. Identity thresholds are for SFace cosine similarity (documented
+# same-person threshold ~0.363); re-calibrate on your video with scripts/calibrate.py.
+detector:
+  model_path: models/yolox_nano.onnx
+  input_size: 416
+  score_threshold: 0.10
+  nms_threshold: 0.45
+  min_box_h: 40
+tracker:
+  high_thresh: 0.5
+  low_thresh: 0.1
+  new_track_thresh: 0.6
+  max_age: 30
+  min_hits: 2
+identity:
+  accept_thr: 0.45
+  reject_thr: 0.30
+  margin: 0.08
+  split_thr: 0.20
+  min_samples: 3
+  new_min_samples: 5
+  new_min_non_profile: 2
+face:
+  yunet_path: models/face_detection_yunet_2023mar.onnx
+  sface_path: models/face_recognition_sface_2021dec.onnx
+  detect_score: 0.7
+  min_face_px: 40
+  embedder: sface            # or: arcface (needs models/w600k_mbf.onnx; recalibrate thresholds)
+  arcface_path: models/w600k_mbf.onnx
+pipeline:
+  face_interval: 3

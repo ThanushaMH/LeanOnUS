@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worker Re-Identification</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="logo">ID</div>
+      <div>
+        <h1>Worker Re-Identification</h1>
+        <p class="sub">Detect &rarr; track &rarr; recognise the same worker after they leave and re-enter the frame</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. input -->
+    <section class="card" id="runCard">
+      <h2><span class="step">1</span> Choose a video</h2>
+      <div class="run-grid">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="video/*" hidden>
+          <div class="drop-icon">&#9654;</div>
+          <div class="drop-title" id="dropTitle">Drop a video here or click to browse</div>
+          <div class="drop-hint">MP4, MOV, AVI, MKV or WebM &middot; fixed-camera factory footage</div>
+        </label>
+        <div class="run-side">
+          <label class="field-label" for="path">&hellip;or a file path on this computer</label>
+          <input class="text" id="path" type="text" placeholder="C:\Users\you\Downloads\video.mp4" spellcheck="false">
+          <button class="btn" id="runBtn">Analyse video</button>
+          <div class="note">Face models and weights are loaded from the <code>models</code> folder.</div>
+        </div>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <div class="progress-top"><span id="progStage">Starting&hellip;</span><span id="progPct">0%</span></div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+      <div class="alert error" id="error" hidden></div>
+    </section>
+
+    <!-- 2. results -->
+    <section id="results" hidden>
+      <div class="verdict" id="verdict"></div>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="card">
+        <h2><span class="step">2</span> Annotated video</h2>
+        <div class="video-wrap"><video id="video" controls playsinline preload="metadata"></video></div>
+        <div class="legend">
+          <span><i class="sw sw-green"></i>Confirmed ID</span>
+          <span><i class="sw sw-amber"></i>Probable ID</span>
+          <span><i class="sw sw-grey"></i>Unknown</span>
+        </div>
+
+        <h3>Timeline <small>click anywhere to jump</small></h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2><span class="step">3</span> Workers</h2>
+          <div id="workers" class="workers"></div>
+        </div>
+        <div class="card">
+          <h2><span class="step">4</span> Tracks</h2>
+          <div class="table-scroll"><table class="table" id="tracks"></table></div>
+          <p class="note">A <b>track</b> is one continuous appearance. When a worker leaves and returns, the tracker starts a new track; face recognition links it back to the same worker ID.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">5</span> Events <small>click a row to jump in the video</small></h2>
+        <div class="table-scroll"><table class="table events" id="events"></table></div>
+        <p><a class="link" id="reportLink" href="/outputs/report.html" target="_blank" rel="noopener">Open the standalone report &rarr;</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Runs locally on this computer &middot; nothing is uploaded to the internet.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

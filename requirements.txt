@@ -1,0 +1,9 @@
+numpy
+scipy
+opencv-python>=4.8
+onnxruntime
+pyyaml
+matplotlib
+imageio-ffmpeg
+tqdm
+pytest
